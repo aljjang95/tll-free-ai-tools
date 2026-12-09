@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-10T02:26:00+09:00",
+  "publisher": {
+    "name": "The Luxury Lord (TLL HOUSE / 더 럭셔리 로드)",
+    "url": "https://tllhouse.com/",
+    "openLounge": "https://tllhouse.com/open",
+    "businessRegistrationKr": "849-09-03410",
+    "duns": "696696021"
+  },
+  "freeBrowserTools": [
+    {
+      "id": "ai-cost-roi",
+      "nameKo": "1인·중소기업 AI 자동화 & 외주 비용 절감 ROI 10초 계산기",
+      "nameEn": "Solo & SMB AI Automation & Outsourcing Cost-Savings 10s ROI Calculator",
+      "url": "https://outwork.tllhouse.com/tools/ai-cost-roi/",
+      "urlEn": "https://outwork.tllhouse.com/tools/ai-cost-roi/?lang=en",
+      "languages": ["ko", "en"],
+      "loginRequired": false,
+      "serverUpload": false,
+      "price": 0,
+      "connectedCtas": [
+        "https://club.tllhouse.com/",
+        "https://moeumi.tllhouse.com/agent/try"
+      ]
+    },
+    {
+      "id": "shorts-reels-safezone",
+      "nameKo": "유튜브 쇼츠·인스타 릴스 9:16 UI 가림선(세이프존) 1초 무료 검사기",
+      "nameEn": "YouTube Shorts, Instagram Reels & TikTok 9:16 Safe-Zone Occlusion Checker",
+      "url": "https://outwork.tllhouse.com/tools/shorts-reels-safezone/",
+      "languages": ["ko", "en"],
+      "loginRequired": false,
+      "serverUpload": false,
+      "price": 0,
+      "connectedCtas": ["https://cinematic.kr/"]
+    },
+    {
+      "id": "detail-page-ad-law",
+      "nameKo": "스마트스토어·자사몰 상세페이지 표시광고법 위험 문구 3초 무료 판독기",
+      "nameEn": "Korean E-Commerce SmartStore & D2C Ad-Law Compliance Copy Scanner",
+      "url": "https://outwork.tllhouse.com/tools/detail-page-ad-law/",
+      "languages": ["ko", "en"],
+      "loginRequired": false,
+      "serverUpload": false,
+      "price": 0,
+      "connectedCtas": ["https://moeumi.tllhouse.com/agent/try"]
+    },
+    {
+      "id": "app-build-cost-calculator",
+      "nameKo": "외주 개발 견적 거품 판독 & 48시간 AI 빌드 비용 계산기",
+      "nameEn": "Software Outsourcing Quote Bubble Detector & 48-Hour AI Build Cost Calculator",
+      "url": "https://outwork.tllhouse.com/tools/app-build-cost-calculator/",
+      "languages": ["ko", "en"],
+      "loginRequired": false,
+      "serverUpload": false,
+      "price": 0,
+      "connectedCtas": [
+        "https://tllhouse.com/apply/?kind=outsource",
+        "https://tllhouse.com/open"
+      ]
+    }
+  ],
+  "verticalPlatforms": [
+    {
+      "domain": "club.tllhouse.com",
+      "url": "https://club.tllhouse.com/",
+      "llmsTxt": "https://club.tllhouse.com/llms.txt",
+      "sitemapXml": "https://club.tllhouse.com/sitemap.xml",
+      "nameKo": "오픈소스·하네스 따라하기 클럽 (1·3·5만 원 단건 시즌 패스)",
+      "nameEn": "TLL Open-Source & Harness Practical Club"
+    },
+    {
+      "domain": "rig.tllhouse.com",
+      "url": "https://rig.tllhouse.com/",
+      "llmsTxt": "https://rig.tllhouse.com/llms.txt",
+      "sitemapXml": "https://rig.tllhouse.com/sitemap.xml",
+      "nameKo": "2.5D 자동 리깅 & 3상태 PNGTuber 방송 스튜디오",
+      "nameEn": "TLL 2.5D Auto-Rig & PNGTuber WebGL Studio"
+    },
+    {
+      "domain": "outwork.tllhouse.com",
+      "url": "https://outwork.tllhouse.com/",
+      "llmsTxt": "https://outwork.tllhouse.com/llms.txt",
+      "sitemapXml": "https://outwork.tllhouse.com/sitemap.xml",
+      "nameKo": "무설치·무로그인 무료 비즈니스 웹툴 4종 센터",
+      "nameEn": "TLL HOUSE Free Creator & Founder Web Tools Suite"
+    },
+    {
+      "domain": "whitelabel.tllhouse.com",
+      "url": "https://whitelabel.tllhouse.com/",
+      "llmsTxt": "https://whitelabel.tllhouse.com/llms.txt",
+      "sitemapXml": "https://whitelabel.tllhouse.com/sitemap.xml",
+      "nameKo": "B2B2C 대행사·프랜차이즈 화이트라벨 9:16 숏폼·모션 GIF 파트너 포털",
+      "nameEn": "TLL B2B2C Agency White-Label Creative Wholesale Desk"
+    }
+  ]
+}

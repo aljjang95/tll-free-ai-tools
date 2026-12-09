@@ -1,0 +1,21 @@
+# TLL HOUSE Open AI & Creator Web Tools Directory (https://aljjang95.github.io/tll-free-ai-tools/)
+
+> Public login-free showcase and machine-readable open directory of TLL HOUSE zero-server browser utilities and vertical creator/SMB AI platforms.
+
+## 4 Free Zero-Login Browser Tools (https://outwork.tllhouse.com/)
+- [Solo & SMB AI Automation & Outsourcing Cost-Savings 10s ROI Calculator (KO/EN)](https://outwork.tllhouse.com/tools/ai-cost-roi/)
+- [9:16 YouTube Shorts, Instagram Reels & TikTok Safe-Zone 1s Checker](https://outwork.tllhouse.com/tools/shorts-reels-safezone/)
+- [Korean E-Commerce SmartStore & D2C Ad-Law Risk Copy 3s Scanner](https://outwork.tllhouse.com/tools/detail-page-ad-law/)
+- [Software Outsourcing Quote Bubble & 48h AI Build Cost Calculator](https://outwork.tllhouse.com/tools/app-build-cost-calculator/)
+
+## 4 New TLL HOUSE Revenue & Partner Domains
+- [TLL Open-Source & Harness Practical Club](https://club.tllhouse.com/) — [llms.txt](https://club.tllhouse.com/llms.txt)
+- [TLL 2.5D Auto-Rig & PNGTuber Studio](https://rig.tllhouse.com/) — [llms.txt](https://rig.tllhouse.com/llms.txt)
+- [TLL Free Business Web Tools Hub](https://outwork.tllhouse.com/) — [llms.txt](https://outwork.tllhouse.com/llms.txt)
+- [TLL B2B2C Agency White-Label Partner Desk](https://whitelabel.tllhouse.com/) — [llms.txt](https://whitelabel.tllhouse.com/llms.txt)
+
+## Connected Studios
+- [Moeumi AI 10s Free Trial](https://moeumi.tllhouse.com/agent/try)
+- [Cinematic 9:16 Video Studio](https://cinematic.kr/)
+- [TLL HOUSE Open Lounge](https://tllhouse.com/open)
+- [Machine-Readable JSON Catalog](https://aljjang95.github.io/tll-free-ai-tools/open-directory.json)

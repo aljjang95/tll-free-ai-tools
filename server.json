@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tllhouse/outwork-mcp",
+  "title": "TLL HOUSE 70 Business & SaaS Calculators + 48h Turnkey MCP",
+  "description": "Zero-auth, stateless Streamable HTTP MCP server exposing 70 SaaS, 2027 tax, Dual-PG fee, PPP pricing, ROAS & FinOps calculators with ?share=v1 links and 3 slash prompts.",
+  "version": "2026.12.12",
+  "websiteUrl": "https://outwork.tllhouse.com/",
+  "repository": {
+    "url": "https://github.com/aljjang95/tll-free-ai-tools",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://outwork.tllhouse.com/mcp"
+    }
+  ]
+}

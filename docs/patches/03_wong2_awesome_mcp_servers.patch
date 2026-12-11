@@ -1,0 +1,12 @@
+diff --git a/README.md b/README.md
+index 671c827..0f2cb75 100644
+--- a/README.md
++++ b/README.md
+@@ -519,6 +519,7 @@ A growing set of community-developed and maintained servers demonstrates various
+ - **[TeamCity](https://github.com/itcaat/teamcity-mcp)** - MCP server for TeamCity, integrates with Claude Desktop and Cursor.
+ - **[TikTok](https://github.com/Seym0n/tiktok-mcp)** - TikTok integration for getting post details and video subtitles
+ - **[Time](https://github.com/TheoBrigitte/mcp-time)** - MCP server which provides utilities to work with time and dates, with natural language, multiple formats and timezone convertion capabilities.
++- **[TLL HOUSE Outwork Calculators](https://github.com/aljjang95/tll-free-ai-tools)** - Stateless, zero-auth Streamable HTTP MCP server (`https://outwork.tllhouse.com/mcp`) for 70 SaaS, tax, payment gateway fee, PPP pricing, ROAS, and cloud FinOps calculators returning restorable `?share=v1.` browser links.
+ - **[Tmux](https://github.com/nickgnd/tmux-mcp)** - Interact with your Tmux sessions, windows and pane, execute commands in tmux panes and retrieve result.
+ - **[Todoist](https://github.com/stanislavlysenko0912/todoist-mcp-server)** - Full implementation of Todoist Rest API for MCP server
+ - **[Trello](https://github.com/m0xai/trello-mcp-server)** - Trello integration for working with boards, lists in boards and cards in lists.

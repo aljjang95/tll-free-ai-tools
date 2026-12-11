@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0.0",
+  "wave": "Wave-40",
+  "generatedAtKst": "2026-12-11 14:40 KST",
+  "zeroPopupPolicyVerified": true,
+  "pureHttpsVerified": true,
+  "products": {
+    "outwork_mcp": {
+      "id": "outwork_70_mcp",
+      "name": "TLL Outwork 70 & Remote MCP",
+      "serverId": "com.tllhouse.outwork/calculators-mcp",
+      "primaryUrl": "https://outwork.tllhouse.com/",
+      "mcpEndpoint": "https://outwork.tllhouse.com/mcp",
+      "serverJsonUrl": "https://outwork.tllhouse.com/server.json",
+      "wellKnownMcpUrl": "https://outwork.tllhouse.com/.well-known/mcp.json",
+      "openApiUrl": "https://outwork.tllhouse.com/openapi.json",
+      "catalogApiUrl": "https://outwork.tllhouse.com/api/v1/catalog.json",
+      "llmsTxtUrl": "https://outwork.tllhouse.com/llms.txt",
+      "llmsFullTxtUrl": "https://outwork.tllhouse.com/llms-full.txt",
+      "openDirectoryUrl": "https://aljjang95.github.io/tll-free-ai-tools/",
+      "githubRepoUrl": "https://github.com/aljjang95/tll-free-ai-tools",
+      "edgeStarterKitsUrl": "https://aljjang95.github.io/tll-edge-starter-kits/",
+      "ogImageUrl": "https://outwork.tllhouse.com/og/hub.png",
+      "pricingModel": "Free (100% Zero-Login Calculators & Zero-Auth Read-Only MCP; Optional $79-$149 Edge Starter Kits)",
+      "tagline60": "70 zero-login SaaS/FinOps calculators + zero-auth HTTP MCP",
+      "shortDesc140": "70 browser-native SaaS, tax, PG fee & FinOps calculators plus a zero-auth Streamable HTTP MCP server returning restorable ?share=v1 links.",
+      "mediumDesc260": "Run 70 client-side SaaS, 2027 tax, Dual-PG fee, PPP pricing, 9:16 safe-zone, and cloud FinOps calculators with zero login and zero server uploads—or connect all 70 to Claude Code, Cursor, and Windsurf in 1 line via stateless Streamable HTTP MCP.",
+      "longDesc650": "TLL Outwork 70 combines 50 interactive browser calculators and 20 3-second commercial pSEO diagnostics with a stateless, zero-auth Streamable HTTP MCP (2025-03-26) server at https://outwork.tllhouse.com/mcp. Every formula runs deterministically without email gates or file uploads. Agents in Claude Code, Cursor, and Windsurf invoke 3 MCP tools (search_outwork_calculators, calculate_outwork_quote_roi, get_turnkey_48h_channels) and 3 slash prompts (/ceo-tax-audit, /mvp-48h-tco-brief, /global-saas-ppp-launch), receiving exact metrics plus a restorable ?share=v1.<base64url> link.",
+      "tags": [
+        "mcp",
+        "mcp-server",
+        "finops",
+        "saas-pricing",
+        "roi-calculator",
+        "developer-tools",
+        "cloudflare-workers",
+        "no-login",
+        "llmstxt",
+        "free-tools"
+      ],
+      "claudeCodeCli": "claude mcp add --transport http tll-outwork https://outwork.tllhouse.com/mcp",
+      "mcpConfigJson": {
+        "mcpServers": {
+          "tll-outwork": {
+            "type": "http",
+            "url": "https://outwork.tllhouse.com/mcp"
+          }
+        }
+      }
+    },
+    "rig_studio_en": {
+      "id": "tll_25d_rig_studio",
+      "name": "TLL 2.5D Auto-Rig & PNGTuber Studio",
+      "primaryUrl": "https://rig.tllhouse.com/en/",
+      "krUrl": "https://rig.tllhouse.com/",
+      "llmsTxtUrl": "https://rig.tllhouse.com/llms.txt",
+      "pricingModel": "Freemium ($0 Free Browser Studio, OBS Overlay & WebM Recording / $3.99 One-Time Offline Standalone HTML Pass)",
+      "priceUsd": "3.99",
+      "priceKrw": "4900",
+      "tagline60": "Drop 1 character PNG for 144fps WebGL 2.5D OBS lip-sync",
+      "shortDesc140": "Zero-install browser WebGL 2.5D character auto-rigger & 3-state PNGTuber studio with WebAudio formant lip-sync and $3.99 offline HTML pass.",
+      "mediumDesc260": "Turn a single character PNG or 3-state PNGTuber sprites into a 144fps breathing, blinking, formant lip-synced OBS streaming avatar in your browser. Zero server upload, 5 chroma/alpha modes, free WebM capture, and a $3.99 one-time standalone HTML export.",
+      "longDesc650": "TLL 2.5D Auto-Rig & PNGTuber Studio runs 100% locally in your browser via WebGL and WebAudio (zero server API cost, zero artwork uploaded externally). Drop 1 character PNG for instant 144fps 2.5D breathing, head-tilt, and eye-blink rigging, or load 3-state PNGTuber sprites driven by real-time microphone RMS volume + F1/F2 vowel formant detection. Includes 1-click OBS Browser Source transparent alpha URLs (?obs=1&bg=alpha), chroma keys, free transparent .webm recording, and a $3.99 one-time Offline Standalone .HTML Export Pass.",
+      "alternativesTo": [
+        "Veadotube Mini",
+        "PNGTuber Plus",
+        "Reactive by FugiTech",
+        "Live2D Cubism",
+        "PRPRLive"
+      ],
+      "tags": [
+        "vtuber",
+        "pngtuber",
+        "obs-studio",
+        "webgl",
+        "lip-sync",
+        "streaming-tools",
+        "2-5d-rigging",
+        "browser-tool"
+      ]
+    },
+    "open_directory": {
+      "id": "tll_open_directory",
+      "name": "TLL HOUSE Free AI, FinOps & Creator Tools Open Directory",
+      "primaryUrl": "https://aljjang95.github.io/tll-free-ai-tools/",
+      "repoUrl": "https://github.com/aljjang95/tll-free-ai-tools",
+      "jsonFeedUrl": "https://aljjang95.github.io/tll-free-ai-tools/open-directory.json",
+      "llmsTxtUrl": "https://aljjang95.github.io/tll-free-ai-tools/llms.txt",
+      "license": "MIT",
+      "tagline60": "Open-index catalog of 70+ zero-login web tools & HTTP MCP",
+      "shortDesc140": "MIT-licensed open directory indexing 70+ zero-login SaaS/FinOps/creator web tools, open-directory.json, llms.txt, and remote HTTP MCP.",
+      "tags": [
+        "open-source",
+        "mcp",
+        "free-tools",
+        "finops",
+        "llmstxt",
+        "json-catalog",
+        "creator-tools"
+      ]
+    }
+  },
+  "mcpRegistries7": [
+    {
+      "index": 1,
+      "name": "Official MCP Registry",
+      "submitUrl": "https://registry.modelcontextprotocol.io/",
+      "repoUrl": "https://github.com/modelcontextprotocol/registry",
+      "schemaReadyUrl": "https://outwork.tllhouse.com/server.json",
+      "serverName": "com.tllhouse.outwork/calculators-mcp",
+      "cost": "$0"
+    },
+    {
+      "index": 2,
+      "name": "Glama MCP Servers & Connectors",
+      "submitUrl": "https://glama.ai/mcp/servers",
+      "connectorBadgeUrl": "https://glama.ai/mcp/connectors/com.tllhouse.outwork/calculators-mcp",
+      "verifiedBacklinkPage": "https://aljjang95.github.io/tll-free-ai-tools/",
+      "cost": "$0"
+    },
+    {
+      "index": 3,
+      "name": "Smithery",
+      "submitUrl": "https://www.smithery.ai/servers",
+      "transport": "streamable-http",
+      "endpoint": "https://outwork.tllhouse.com/mcp",
+      "cost": "$0"
+    },
+    {
+      "index": 4,
+      "name": "PulseMCP Directory",
+      "submitUrl": "https://www.pulsemcp.com/submit",
+      "endpoint": "https://outwork.tllhouse.com/mcp",
+      "cost": "$0"
+    },
+    {
+      "index": 5,
+      "name": "MCP.so",
+      "submitUrl": "https://mcp.so/submit",
+      "endpoint": "https://outwork.tllhouse.com/mcp",
+      "cost": "$0"
+    },
+    {
+      "index": 6,
+      "name": "MCPServers.org",
+      "submitUrl": "https://mcpservers.org/submit",
+      "endpoint": "https://outwork.tllhouse.com/mcp",
+      "cost": "$0 (Free Standard Listing)"
+    },
+    {
+      "index": 7,
+      "name": "Awesome MCP Servers GitHub PR Trio",
+      "submitUrls": [
+        "https://github.com/punkpeye/awesome-remote-mcp-servers/pulls",
+        "https://github.com/appcypher/awesome-mcp-servers/pulls",
+        "https://github.com/wong2/awesome-mcp-servers/pulls"
+      ],
+      "cost": "$0 (3/3 git apply --check PASS)"
+    }
+  ],
+  "aiSaasFreeDirectories8": [
+    {
+      "index": 1,
+      "name": "Uneed.best",
+      "submitUrl": "https://www.uneed.best/submit-a-tool",
+      "freePath": "Free Waiting List ($0)"
+    },
+    {
+      "index": 2,
+      "name": "AlternativeTo",
+      "submitUrl": "https://alternativeto.net/",
+      "freePath": "Contribute > Add New Application ($0)"
+    },
+    {
+      "index": 3,
+      "name": "Product Hunt",
+      "submitUrl": "https://www.producthunt.com/posts/new",
+      "freePath": "00:01 PT Scheduled Launch ($0)"
+    },
+    {
+      "index": 4,
+      "name": "Fazier",
+      "submitUrl": "https://fazier.com/launch",
+      "freePath": "Free Standard Launch ($0)"
+    },
+    {
+      "index": 5,
+      "name": "SaaSHub (+ Futurepedia Status)",
+      "submitUrl": "https://www.saashub.com/submit",
+      "futurepediaUrl": "https://www.futurepedia.io/",
+      "freePath": "SaaSHub $0 Free (futurepedia.io/submit-tool verified 404/paid-only)"
+    },
+    {
+      "index": 6,
+      "name": "OpenAlternative & DevHunt",
+      "submitUrl": "https://openalternative.co/submit",
+      "companionUrl": "https://devhunt.org/login",
+      "freePath": "GitHub OAuth Free Listing ($0)"
+    },
+    {
+      "index": 7,
+      "name": "There's An AI For That (TAAFT)",
+      "submitUrl": "https://theresanaiforthat.com/submit/",
+      "freePath": "Free Community Request / Maker Discord ($0)"
+    },
+    {
+      "index": 8,
+      "name": "BetaList (+ Toolify Organic Crawl)",
+      "submitUrl": "https://betalist.com/submissions/new",
+      "companionUrl": "https://www.toolify.ai/submit",
+      "freePath": "BetaList Free Startup Queue ($0) + Toolify PH/GitHub auto-index ($0)"
+    }
+  ],
+  "domesticKrCommunities5": [
+    {
+      "index": 1,
+      "name": "긱뉴스 (Show GN)",
+      "submitUrl": "https://news.hada.io/write",
+      "targetUrl": "https://outwork.tllhouse.com/"
+    },
+    {
+      "index": 2,
+      "name": "디스콰이엇 (Disquiet)",
+      "submitUrl": "https://disquiet.io/",
+      "targetUrl": "https://outwork.tllhouse.com/"
+    },
+    {
+      "index": 3,
+      "name": "지피터스 (GPTers)",
+      "submitUrl": "https://www.gpters.org/",
+      "targetUrl": "https://outwork.tllhouse.com/tools/ai-cost-roi/"
+    },
+    {
+      "index": 4,
+      "name": "OKKY (사이드프로젝트)",
+      "submitUrl": "https://okky.kr/",
+      "targetUrl": "https://aljjang95.github.io/tll-free-ai-tools/"
+    },
+    {
+      "index": 5,
+      "name": "Velog (기술 아티클)",
+      "submitUrl": "https://velog.io/write",
+      "targetUrl": "https://rig.tllhouse.com/"
+    }
+  ],
+  "githubPrPatches3": {
+    "punkpeyeRemote": {
+      "repo": "punkpeye/awesome-remote-mcp-servers",
+      "repoUrl": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+      "section": "### 💰 <a name=\"finance\"></a>Finance",
+      "branch": "add-tll-house-outwork-mcp",
+      "commitMessage": "Add TLL HOUSE Outwork Calculators remote MCP server",
+      "prTitle": "Add TLL HOUSE Outwork Calculators (Finance)",
+      "prBody": "## Summary\n- Adds **TLL HOUSE Outwork Calculators** (`https://outwork.tllhouse.com/mcp`) under **Finance** in alphabetical order (`Tickwire` -> `TLL HOUSE Outwork Calculators` -> `Toolrail`).\n- Stateless, zero-auth (`🔓`) Streamable HTTP MCP server (`2025-03-26` & `2024-11-05`) providing 70 deterministic SaaS, 2027 tax, Dual-PG fee, PPP pricing, ROAS, and cloud FinOps calculators returning restorable `?share=v1.` deep-links.\n\n## Checklist (`CONTRIBUTING.md`)\n- [x] Open-access remote Streamable HTTP endpoint (`https://outwork.tllhouse.com/mcp`, zero auth required `🔓`)\n- [x] Official MCP Registry `server.json` live at `https://outwork.tllhouse.com/server.json` (`com.tllhouse.outwork/calculators-mcp`)\n- [x] Glama Connector badge included & live HTML backlink published on `https://aljjang95.github.io/tll-free-ai-tools/`\n- [x] Description is a single sentence under 120 characters ending in a period (85 chars)",
+      "insertLine": 2957,
+      "diff": "diff --git a/README.md b/README.md\nindex c250862..15f6864 100644\n--- a/README.md\n+++ b/README.md\n@@ -2954,6 +2954,9 @@ Entries with a [Glama connector](https://glama.ai/mcp/connectors) badge have bee\n - [Tickwire](https://tickwire.io/metatrader-mcp-server/) `https://api.tickwire.io/mcp`\n   [![Tickwire MCP connector](https://glama.ai/mcp/connectors/io.tickwire/metatrader/badges/score.svg)](https://glama.ai/mcp/connectors/io.tickwire/metatrader)\n   🔐 - MetaTrader 4 and 5 accounts: positions, quotes, candles, history, and audited idempotent orders.\n+- [TLL HOUSE Outwork Calculators](https://outwork.tllhouse.com) `https://outwork.tllhouse.com/mcp`\n+  [![TLL HOUSE Outwork Calculators MCP connector](https://glama.ai/mcp/connectors/com.tllhouse.outwork/calculators-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.tllhouse.outwork/calculators-mcp)\n+  🔓 - 70 SaaS, tax, Dual-PG fee, FinOps and ad-law calculators with restorable state links.\n - [Toolrail](https://toolrail.dev) `https://toolrail.dev/mcp`\n   [![Toolrail MCP connector](https://glama.ai/mcp/connectors/dev.toolrail/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/dev.toolrail/mcp)\n   🔓 - Chile and LATAM data: UF, RUT, business days, FX, VAT for 17 countries, tax units; free daily quota."
+    },
+    "appcypher": {
+      "repo": "appcypher/awesome-mcp-servers",
+      "repoUrl": "https://github.com/appcypher/awesome-mcp-servers",
+      "section": "## 💹 <a name=\"finance\"></a>Finance",
+      "branch": "add-tll-house-outwork-calculators",
+      "commitMessage": "Add TLL HOUSE Outwork Calculators MCP server under Finance",
+      "prTitle": "Add TLL HOUSE Outwork Calculators MCP Server (Finance)",
+      "prBody": "## Summary\n- Adds **TLL HOUSE Outwork Calculators** under `## 💹 Finance` in alphabetical order right before `ZBD`.\n- Follows the repository `<img height=\"14\"/> [Name](repo_url) - Concise description.` formatting convention.\n- Live zero-auth Streamable HTTP MCP endpoint: `https://outwork.tllhouse.com/mcp` (`server.json`: `https://outwork.tllhouse.com/server.json`, Open Directory & MIT docs: `https://github.com/aljjang95/tll-free-ai-tools`).",
+      "insertLine": 348,
+      "diff": "diff --git a/README.md b/README.md\nindex e7626a0..4f85e77 100644\n--- a/README.md\n+++ b/README.md\n@@ -345,6 +345,7 @@ See [Helpful Tools & Utilities](#helpful-tools-&-utilities) section for tools to\n - <img src=\"https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_74x46.jpg\" height=\"14\"> [PayPal](https://github.com/paypal/agent-toolkit/tree/main/modelcontextprotocol)<sup><sup>⭐</sup></sup> - The PayPal Agent Toolkit enables popular agent frameworks including Model Context Protocol (MCP) to integrate with PayPal APIs through function calling.\n - <img src=\"https://cdn.simpleicons.org/stripe\" height=\"14\"/> [Stripe](https://github.com/stripe/agent-toolkit/tree/main)<sup><sup>⭐</sup></sup> - Allows you to integrate with Stripe APIs\n - <img src=\"https://pub.pbkrs.com/files/202211/TNosrY77nCxm6rtU/logo-without-title.svg\" height=\"14\"/> [LongPort OpenAPI](https://github.com/longportapp/openapi/tree/main/mcp)<sup><sup>⭐</sup></sup> - Provides real-time stock market data, provides AI access analysis and trading capabilities through MCP.\n+- <img src=\"https://outwork.tllhouse.com/favicon.svg\" alt=\"TLL HOUSE Logo\" height=\"14\"/> [TLL HOUSE Outwork Calculators](https://github.com/aljjang95/tll-free-ai-tools) - Zero-auth Streamable HTTP MCP server (`https://outwork.tllhouse.com/mcp`) exposing 70 SaaS, tax, Dual-PG fee, PPP pricing, and cloud FinOps calculators with restorable state deep-links.\n - <img src=\"https://zbd.gg/favicon.ico\" height=\"14\"/> [ZBD](https://github.com/zebedeeio/zbd-payments-typescript-sdk/tree/main/packages/mcp-server)<sup><sup>⭐</sup></sup> - Interact with ZBD's payment processing APIs for instant global payments with Bitcoin and Lightning Network\n \n <br />"
+    },
+    "wong2": {
+      "repo": "wong2/awesome-mcp-servers",
+      "repoUrl": "https://github.com/wong2/awesome-mcp-servers",
+      "section": "## Community Servers",
+      "branch": "add-tll-house-outwork-mcp",
+      "commitMessage": "feat: add TLL HOUSE Outwork Calculators remote MCP server",
+      "prTitle": "Add TLL HOUSE Outwork Calculators (Remote Streamable HTTP MCP)",
+      "prBody": "## Summary\n- Adds **TLL HOUSE Outwork Calculators** to `## Community Servers` in alphabetical order (`Time` -> `TLL HOUSE Outwork Calculators` -> `Tmux`).\n- Endpoint: `https://outwork.tllhouse.com/mcp` (Stateless Streamable HTTP `2025-03-26`, zero auth, 3 tools + 3 slash prompts + 3 resources covering 70 SaaS/tax/PG/FinOps calculators).",
+      "insertLine": 522,
+      "diff": "diff --git a/README.md b/README.md\nindex 671c827..0f2cb75 100644\n--- a/README.md\n+++ b/README.md\n@@ -519,6 +519,7 @@ A growing set of community-developed and maintained servers demonstrates various\n - **[TeamCity](https://github.com/itcaat/teamcity-mcp)** - MCP server for TeamCity, integrates with Claude Desktop and Cursor.\n - **[TikTok](https://github.com/Seym0n/tiktok-mcp)** - TikTok integration for getting post details and video subtitles\n - **[Time](https://github.com/TheoBrigitte/mcp-time)** - MCP server which provides utilities to work with time and dates, with natural language, multiple formats and timezone convertion capabilities.\n+- **[TLL HOUSE Outwork Calculators](https://github.com/aljjang95/tll-free-ai-tools)** - Stateless, zero-auth Streamable HTTP MCP server (`https://outwork.tllhouse.com/mcp`) for 70 SaaS, tax, payment gateway fee, PPP pricing, ROAS, and cloud FinOps calculators returning restorable `?share=v1.` browser links.\n - **[Tmux](https://github.com/nickgnd/tmux-mcp)** - Interact with your Tmux sessions, windows and pane, execute commands in tmux panes and retrieve result.\n - **[Todoist](https://github.com/stanislavlysenko0912/todoist-mcp-server)** - Full implementation of Todoist Rest API for MCP server\n - **[Trello](https://github.com/m0xai/trello-mcp-server)** - Trello integration for working with boards, lists in boards and cards in lists."
+    }
+  }
+}

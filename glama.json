@@ -1,0 +1,10 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "maintainers": [
+    {
+      "name": "Gyeongryeol Yang",
+      "github": "aljjang95",
+      "email": "gyeongryeol@tllhouse.com"
+    }
+  ]
+}

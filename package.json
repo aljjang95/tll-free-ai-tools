@@ -1,0 +1,30 @@
+{
+  "name": "@tllhouse/outwork-mcp-server",
+  "version": "1.2.0",
+  "description": "Zero-auth MCP 2025-03-26 server (stdio & Streamable HTTP) for 70 deterministic SaaS, FinOps, Dual-PG fee, 2027 KR tax, PPP pricing, and ROAS calculators.",
+  "type": "module",
+  "main": "src/mcp-server.mjs",
+  "bin": {
+    "tll-outwork-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node src/mcp-server.mjs",
+    "start:http": "node src/mcp-server.mjs --http --port=8788",
+    "test": "node --test test/mcp-server.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "finops",
+    "saas-metrics",
+    "roas",
+    "payment-gateway",
+    "tax-calculator",
+    "cloudflare-workers"
+  ],
+  "author": "TLL HOUSE (Gyeongryeol Yang <gyeongryeol@tllhouse.com>)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/mcp-server.mjs",
     "start:http": "node src/mcp-server.mjs --http --port=8788",
-    "test": "node --test test/mcp-server.test.mjs"
+    "test": "node --test test/mcp-server.test.mjs scenes/test/bridge.test.mjs"
   },
   "keywords": [
     "mcp",

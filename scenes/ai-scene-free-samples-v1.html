@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLL HOUSE — AI 시각 씬 · WebGL 60fps 셰이더 무료 샘플 &amp; 마이크로 툴 1클릭 브릿지</title>
+<meta name="description" content="외부 이미지 0장 단일 WebGL GLSL 60fps 셰이더 4종 프리셋, 6단 카메라 시네마틱 프롬프트 빌더, 그리고 ₩1,900~₩9,900 즉시 잠금해제 마이크로 툴 스토어 1클릭 브릿지.">
+<link rel="canonical" href="https://media.tllhouse.com/scenes/ai-scene-free-samples-v1.html">
+<style>
+  :root {
+    --bg: #07090e;
+    --bg-elev: #0e121b;
+    --card: #121723;
+    --card-hover: #171e2e;
+    --line: #232c40;
+    --line-bright: #374869;
+    --ink: #eef2fa;
+    --muted: #98a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --gold: #fbbf24;
+    --ok: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at 80% 0%, #111c36 0%, var(--bg) 48%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.62;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  .sticky-bridge {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(7, 9, 14, 0.86);
+    border-bottom: 1px solid var(--line);
+  }
+  .sticky-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 11px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sticky-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 10px var(--ok);
+    display: inline-block;
+  }
+  .sticky-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lang-toggle {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #04101d;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--card-hover);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #050b16;
+    border-color: transparent;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #67d2ff, #9aa3ff);
+    border-color: transparent;
+  }
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 36px 20px 88px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(27px, 4.1vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 790px;
+    margin-bottom: 24px;
+  }
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .chip-nav {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(18, 23, 35, 0.9);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .chip-nav:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1.32fr 0.68fr;
+    gap: 18px;
+    margin-bottom: 42px;
+  }
+  @media (max-width: 920px) {
+    .studio-grid { grid-template-columns: 1fr; }
+  }
+  .hero-canvas-box {
+    position: relative;
+    border: 1px solid var(--line-bright);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #040508;
+    min-height: 390px;
+  }
+  canvas#gl {
+    display: block;
+    width: 100%;
+    height: 390px;
+  }
+  .canvas-top-bar {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .canvas-overlay {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(7, 9, 14, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: var(--accent);
+  }
+  .badge-gold {
+    border-color: rgba(251, 191, 36, 0.45);
+    color: var(--gold);
+  }
+  .badge-ok {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--ok);
+  }
+  .control-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .control-panel h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .preset-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .preset-btn {
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .preset-btn.active {
+    border-color: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--accent) inset;
+  }
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    font-size: clamp(21px, 2.8vw, 29px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-head p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 700px;
+  }
+  .bridge-banner {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(129, 140, 248, 0.12));
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .bridge-banner strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .bridge-banner span {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .sku-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+    margin-bottom: 48px;
+  }
+  .sku-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+  .sku-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .sku-thumb {
+    position: relative;
+    height: 158px;
+    background: #070a12;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .sku-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.9;
+  }
+  .sku-price-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(5, 8, 15, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .sku-rank-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(5, 8, 15, 0.85);
+    border: 1px solid var(--line-bright);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .sku-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .sku-problem {
+    font-size: 11.5px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .sku-body h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .sku-body p {
+    font-size: 13.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .sku-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  pre {
+    background: #070a10;
+    border: 1px solid #1d2538;
+    border-radius: 11px;
+    padding: 14px;
+    font-size: 12.5px;
+    color: #dbe6f7;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .builder-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 46px;
+  }
+  .builder-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .reel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 46px;
+  }
+  .reel-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  .reel-card video {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #04060a;
+    display: block;
+  }
+  .reel-info {
+    padding: 14px;
+  }
+  .reel-info strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .reel-info span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .cta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-note {
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<nav class="sticky-bridge" aria-label="1클릭 마이크로 스토어 전환 바">
+  <div class="sticky-inner">
+    <div class="sticky-left">
+      <span class="pulse-dot"></span>
+      <span>무료 AI 시각 씬 · WebGL 60fps 샘플 팩 &rarr; 실무 제작 병목 1.3초 해결 마이크로 툴 브릿지</span>
+    </div>
+    <div class="sticky-actions">
+      <div class="lang-toggle" role="group" aria-label="결제 통화 전환">
+        <button type="button" class="lang-btn active" id="btnKrw" data-currency="krw">KRW (포트원 간편결제)</button>
+        <button type="button" class="lang-btn" id="btnUsd" data-currency="usd">USD (Global Xsolla)</button>
+      </div>
+      <a class="btn btn-primary" id="topMicroStoreLink" href="https://outwork.tllhouse.com/micro/">15종 마이크로 스토어 1클릭 열기 (₩1,900~)</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="eyebrow">TLL HOUSE · FREE VISUAL SAMPLE PACK &amp; 1-CLICK MICRO-TOOL BRIDGE</div>
+  <h1>이미지 0장 WebGL 60fps 셰이더 4종 &amp; 6단 시네마 프롬프트 무료 도감</h1>
+  <p class="lead">
+    외부 텍스처 파일 없이 순수 GLSL 수학 코드만으로 60fps 구동되는 실시간 WebGL 셰이더 스튜디오와 6단 카메라 문법([SHOT]~[AUDIO]) 무료 샘플입니다.
+    씬 제작 직후 막히는 <strong>9:16 광고 자막 가림, OBS 알파 테두리, 2.5D 아바타 합성, 모바일 간편결제 CSP 차단</strong>은 아래 1클릭 브릿지에서 단건 소장형 도구로 즉시 해결할 수 있습니다.
+  </p>
+
+  <div class="quick-nav">
+    <a class="chip-nav" href="#sec-webgl">① 실시간 WebGL 4프리셋 스튜디오</a>
+    <a class="chip-nav" href="#sec-micro-bridge">② 1클릭 마이크로 툴 스토어 브릿지 (₩1,900~₩9,900)</a>
+    <a class="chip-nav" href="#sec-prompt-samples">③ 6단 시네마틱 무료 프롬프트 4선</a>
+    <a class="chip-nav" href="#sec-builder">④ 6단 카메라 조합 빌더</a>
+    <a class="chip-nav" href="#sec-reels">⑤ R2 실구동 12초 레퍼런스 릴</a>
+  </div>
+
+  <!-- 1. LIVE WEBGL STUDIO -->
+  <section id="sec-webgl" class="studio-grid" aria-label="실시간 WebGL 셰이더 스튜디오">
+    <div class="hero-canvas-box">
+      <canvas id="gl"></canvas>
+      <div class="canvas-top-bar">
+        <span class="badge" id="presetBadge">Preset 01 · Liquid Chrome Fractal SDF</span>
+        <span class="badge badge-ok" id="fpsBadge">60 FPS · Zero Texture Assets</span>
+      </div>
+      <div class="canvas-overlay">
+        <span class="badge">순수 GLSL 절차적 렌더링 · 단일 HTML 내보내기 지원</span>
+        <span class="badge badge-gold" id="resBadge">GPU Realtime</span>
+      </div>
+    </div>
+
+    <div class="control-panel">
+      <div>
+        <h2>WebGL 셰이더 프리셋 &amp; 유니폼 제어</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">슬라이더를 움직여 광원 반사율·속도·밀도를 실시간 조정하고 단일 HTML 파일로 즉시 저장하세요.</p>
+        <div class="preset-tabs" id="presetTabs">
+          <button type="button" class="preset-btn active" data-preset="0">01. 리퀴드 크롬 SDF</button>
+          <button type="button" class="preset-btn" data-preset="1">02. 3D 셀툰 NPR 림라이트</button>
+          <button type="button" class="preset-btn" data-preset="2">03. 보로노이 물리 파쇄장</button>
+          <button type="button" class="preset-btn" data-preset="3">04. 35mm 아나모픽 텅스텐 레인</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-row">
+          <div class="slider-label"><span>모션 타임스케일 (Speed)</span><span id="valSpeed">1.00x</span></div>
+          <input type="range" id="rngSpeed" min="0.1" max="2.5" step="0.05" value="1.0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>공간 폴딩 밀도 (Scale / Zoom)</span><span id="valZoom">2.20</span></div>
+          <input type="range" id="rngZoom" min="1.1" max="4.0" step="0.05" value="2.2">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>스페큘러 하이라이트 (Glow)</span><span id="valGlow">1.00</span></div>
+          <input type="range" id="rngGlow" min="0.3" max="2.2" step="0.05" value="1.0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>35mm 필름 그레인 (Grain)</span><span id="valGrain">0.04</span></div>
+          <input type="range" id="rngGrain" min="0.0" max="0.18" step="0.01" value="0.04">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnExportShader" style="flex:1;">현재 셰이더 .html 다운로드</button>
+        <a class="btn btn-primary" data-micro-slug="webgl-sprite-vram-packer" href="https://outwork.tllhouse.com/micro/webgl-sprite-vram-packer/" style="flex:1;">WebGL VRAM 패커 열기 &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 1-CLICK MICRO-STORE CONVERSION BRIDGE -->
+  <section id="sec-micro-bridge" aria-labelledby="bridge-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">1-CLICK B2C MICRO-STORE BRIDGE · ZERO SUBSCRIPTION LOCK-IN</div>
+        <h2 id="bridge-heading">시각 씬 제작 직후 막히는 실무 병목 &rarr; 1클릭 즉시 해결 도구</h2>
+      </div>
+      <a class="btn btn-primary" id="midMicroStoreLink" href="https://outwork.tllhouse.com/micro/">전체 15종 마이크로 스토어 허브 바로가기 &rarr;</a>
+    </div>
+
+    <div class="bridge-banner">
+      <div>
+        <strong>월 구독료 0원 · 1.3초 무료 실측 진단 후 단건 영구 소장 (<span id="bannerPriceRange">₩1,900 ~ ₩9,900</span>)</strong>
+        <span>국내 카카오·네이버·토스페이(포트원 V2) 및 글로벌 달러(Xsolla PayStation) 듀얼 결제를 충돌 없이 즉시 지원합니다.</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" data-micro-hub="1" href="https://outwork.tllhouse.com/micro/">스토어 카탈로그 1클릭 입장</a>
+        <a class="btn" href="https://rig.tllhouse.com/?shop=1">2.5D 리깅 스튜디오 직결</a>
+      </div>
+    </div>
+
+    <div class="sku-grid" id="skuGrid">
+      <article class="sku-card">
+        <div class="sku-thumb">
+          <img src="https://media.tllhouse.com/flow-nb3-20261211/b2b_atelier_2k.png" alt="9:16 숏폼 안전영역 체커 키아트" loading="lazy">
+          <span class="sku-rank-tag">BEST #6 · 쇼츠·릴스·틱톡</span>
+          <span class="sku-price-tag" data-krw="₩1,900" data-usd="$1.99">₩1,900</span>
+        </div>
+        <div class="sku-body">
+          <div class="sku-problem">병목: 편집 모니터에선 보이던 자막이 광고 집행 순간 38% 가림</div>
+          <h3>9:16 숏폼 안전영역 체커 &amp; 4사 광고배너 투명 오버레이 팩</h3>
+          <p>고자극 AI 씬 위에 자막을 얹을 때 스폰서드 CTA 확장 배너 충돌을 실시간 판독하고 1080&times;1920 프리미어·캡컷 투명 가이드 PNG 팩을 즉시 내려받습니다.</p>
+          <div class="sku-meta">
+            <span>영구 소장 .html + PNG 팩</span>
+            <span>즉시 잠금해제</span>
+          </div>
+          <a class="btn btn-primary" data-micro-slug="shorts-916-safezone-pro" href="https://outwork.tllhouse.com/micro/shorts-916-safezone-pro/">1클릭 진단 &amp; 즉시 소장 (<span class="inline-price" data-krw="₩1,900" data-usd="$1.99">₩1,900</span>) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sku-card">
+        <div class="sku-thumb">
+          <img src="https://media.tllhouse.com/flow-nb3-20261211/rig25d_vtuber_2k.png" alt="2.5D 오프라인 OBS 투명 아바타 리그 패스 키아트" loading="lazy">
+          <span class="sku-rank-tag">BEST #11 · OBS 버추얼·강의</span>
+          <span class="sku-price-tag" data-krw="₩4,900" data-usd="$3.99">₩4,900</span>
+        </div>
+        <div class="sku-body">
+          <div class="sku-problem">병목: 외주 리깅 80만 원·3주 대기 &amp; 무거운 트래킹 앱 CPU 25% 점유</div>
+          <h3>2.5D 오프라인 .html 리그 패스 — 무워터마크 OBS 투명 아바타</h3>
+          <p>캐릭터 PNG 1장으로 호흡·눈깜빡임·마이크 립싱크를 즉시 구동하고 OBS 브라우저 소스에 바로 얹는 무워터마크 단일 .html 파일을 영구 소장합니다.</p>
+          <div class="sku-meta">
+            <span>무서버 로컬 단일 .html</span>
+            <span>OBS 투명 알파 호환</span>
+          </div>
+          <a class="btn btn-primary" data-micro-slug="rig-25d-offline-html-pass" href="https://outwork.tllhouse.com/micro/rig-25d-offline-html-pass/">1클릭 체험 &amp; 패스 발급 (<span class="inline-price" data-krw="₩4,900" data-usd="$3.99">₩4,900</span>) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sku-card">
+        <div class="sku-thumb">
+          <img src="https://media.tllhouse.com/flow-nb3-20261211/rig25d_vtuber_2k.png" alt="OBS 알파 크로마키 테두리 제거기 키아트" loading="lazy">
+          <span class="sku-rank-tag">MICRO #13 · 알파 디컨태미네이션</span>
+          <span class="sku-price-tag" data-krw="₩1,900" data-usd="$1.99">₩1,900</span>
+        </div>
+        <div class="sku-body">
+          <div class="sku-problem">병목: 다크모드 배경 위에 캐릭터를 얹을 때 튀는 하얀·초록 외곽선 Halo</div>
+          <h3>OBS 알파·크로마키 하얀 테두리(Halo) 검수 &amp; 픽셀 제거기</h3>
+          <p>누끼 PNG와 크로마키 소스의 반투명 화이트 매트·그린 스필 오염 픽셀을 1.3초 적발하고 가장자리가 깨끗한 알파 PNG로 즉시 복원합니다.</p>
+          <div class="sku-meta">
+            <span>브라우저 로컬 픽셀 정화</span>
+            <span>다크모드 방송 최적화</span>
+          </div>
+          <a class="btn btn-primary" data-micro-slug="obs-alpha-chroma-inspector" href="https://outwork.tllhouse.com/micro/obs-alpha-chroma-inspector/">1클릭 테두리 정화 열기 (<span class="inline-price" data-krw="₩1,900" data-usd="$1.99">₩1,900</span>) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sku-card">
+        <div class="sku-thumb">
+          <img src="https://media.tllhouse.com/flow-nb3-20261211/whitelabel_agency_2k.png" alt="쇼츠 9:16 우하단 오너캐 PiP 배치 합성기 키아트" loading="lazy">
+          <span class="sku-rank-tag">CREATOR #14 · 쇼츠 해설 PiP</span>
+          <span class="sku-price-tag" data-krw="₩6,900" data-usd="$5.49">₩6,900</span>
+        </div>
+        <div class="sku-body">
+          <div class="sku-problem">병목: 배경 씬 + 우하단 오너캐 + 자막 동시 배치 시 UI 충돌 &amp; 음량 편차</div>
+          <h3>쇼츠 9:16 우하단 오너캐 해설 PiP 무가림 배치 &amp; FFmpeg 합성기</h3>
+          <p>AI 배경 영상 위에 오너캐 PiP와 자막이 플랫폼 버튼에 1px도 가리지 않는 안전 좌표와 -14 LUFS 표준 음량 FFmpeg 합성 스크립트를 즉시 생성합니다.</p>
+          <div class="sku-meta">
+            <span>자동 스냅 + -14 LUFS</span>
+            <span>무워터마크 FFmpeg 코드</span>
+          </div>
+          <a class="btn btn-primary" data-micro-slug="shorts-pip-avatar-composer" href="https://outwork.tllhouse.com/micro/shorts-pip-avatar-composer/">1클릭 PiP 합성기 열기 (<span class="inline-price" data-krw="₩6,900" data-usd="$5.49">₩6,900</span>) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sku-card">
+        <div class="sku-thumb">
+          <img src="https://media.tllhouse.com/flow-nb3-20261211/outwork_hero_2k.png" alt="WebGL MaxRects 스프라이트 패커 키아트" loading="lazy">
+          <span class="sku-rank-tag">ENGINE #15 · WebGL GPU 최적화</span>
+          <span class="sku-price-tag" data-krw="₩9,900" data-usd="$7.49">₩9,900</span>
+        </div>
+        <div class="sku-body">
+          <div class="sku-problem">병목: 모바일 웹뷰에서 고해상도 씬·스프라이트 다중 로드 시 VRAM 크래시</div>
+          <h3>WebGL MaxRects 스프라이트 패커 &amp; 모바일 GPU VRAM 최적화기</h3>
+          <p>흩어진 개별 PNG 시퀀스를 단일 2의 거듭제곱(POT) 텍스처 아틀라스와 JSON 좌표표로 패킹해 Draw Call과 모바일 GPU 메모리를 대폭 절감합니다.</p>
+          <div class="sku-meta">
+            <span>MaxRects POT 패킹</span>
+            <span>Draw Call·VRAM 절감</span>
+          </div>
+          <a class="btn btn-primary" data-micro-slug="webgl-sprite-vram-packer" href="https://outwork.tllhouse.com/micro/webgl-sprite-vram-packer/">1클릭 VRAM 패커 열기 (<span class="inline-price" data-krw="₩9,900" data-usd="$7.49">₩9,900</span>) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sku-card">
+        <div class="sku-thumb">
+          <img src="https://media.tllhouse.com/flow-nb3-20261211/outwork_hero_2k.png" alt="모바일 간편결제 CSP 진단기 키아트" loading="lazy">
+          <span class="sku-rank-tag">DEV BEST #3 · 모바일 결제 차단 해결</span>
+          <span class="sku-price-tag" data-krw="₩4,900" data-usd="$3.99">₩4,900</span>
+        </div>
+        <div class="sku-body">
+          <div class="sku-problem">병목: 바이브코딩 배포 후 모바일 카카오·네이버·토스페이 결제창 백지 멈춤</div>
+          <h3>모바일 간편결제 CSP 진단기 &amp; 듀얼 PG 헤더·법정고시 패치 팩</h3>
+          <p>모바일 결제 POST 리다이렉트를 가로막는 form-action·frame-src 누락 도메인과 전자상거래 7대 법정고시 누락을 1.3초 진단하고 즉시 패치합니다.</p>
+          <div class="sku-meta">
+            <span>국내 간편결제 + 글로벌 PG</span>
+            <span>법정고시 SSR 템플릿 포함</span>
+          </div>
+          <a class="btn btn-primary" data-micro-slug="mobile-easypay-csp-guard" href="https://outwork.tllhouse.com/micro/mobile-easypay-csp-guard/">1클릭 CSP 진단기 열기 (<span class="inline-price" data-krw="₩4,900" data-usd="$3.99">₩4,900</span>) &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. 4 CURATED FREE 6-STAGE PROMPT SAMPLES -->
+  <section id="sec-prompt-samples" aria-labelledby="samples-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">FREE COPY-PASTE 6-STAGE PROMPTS</div>
+        <h2 id="samples-heading">즉시 복붙 가능한 6단 구조 시네마틱 무료 샘플 4선</h2>
+      </div>
+      <p>한 씬에 피사체 동작([ACTION])은 단 하나만 지정하고, 배경음악·음성을 비운 자연 물리 사운드([AUDIO])로 마감해야 형태 붕괴 없이 완시청률이 극대화됩니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge">Sample 01 · 초현실 매크로 원테이크 FPV</span>
+        <h3>황동 열쇠구멍 관통 &rarr; 네온 천문대 리퀴드 수은 방울</h3>
+        <p>컷 분할 없이 매크로에서 와이드로 이어지는 불가능 카메라 푸시인(Push-in) 공식입니다.</p>
+        <pre id="p1">[SHOT] Continuous one-take macro FPV shot flying straight through a brass keyhole into a rain-drenched neon observatory.
+[SUBJECT] Floating liquid-mercury droplets suspended mid-air around an antique astrolabe.
+[ACTION] Camera glides smoothly forward without cuts as droplets ripple in slow motion.
+[STYLE] 35mm anamorphic cinema, subtle film grain, deep obsidian shadows, cool cyan specular highlights.
+[CAMERA] Physically impossible seamless macro-to-wide push-in, zero jitter.
+[AUDIO] Crisp raindrop impacts, deep sub-bass hum, no music, no dialogue.</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" data-copy-target="p1">프롬프트 복사</button>
+          <a class="btn" data-micro-slug="shorts-916-safezone-pro" href="https://outwork.tllhouse.com/micro/shorts-916-safezone-pro/">9:16 자막 안전영역 검수 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Sample 02 · 완전 고정 카메라 미니어처 ASMR</span>
+        <h3>빈티지 회중시계 내부 우천 도쿄 골목 디오라마</h3>
+        <p>카메라 이동을 0%로 잠그고(ABSOLUTELY STATIC) 금속 빗소리와 태엽 소리만 남기는 고완시청 포맷입니다.</p>
+        <pre id="p2">[SHOT] Static overhead tilt-shift miniature diorama of a rainy nocturnal alley carved inside an open vintage wristwatch.
+[SUBJECT] Tiny glowing paper lanterns swaying gently over wet cobblestone brass gears.
+[ACTION] Rain falls steadily onto rotating watch gears, creating micro splashes.
+[STYLE] Ultra-detailed macro realism, shallow depth of field, warm tungsten vs cold rain contrast.
+[CAMERA] ABSOLUTELY STATIC CAMERA, no pan, no zoom, no shake, no cuts, 8 seconds.
+[AUDIO] Natural rain on metal, delicate mechanical watch ticking, zero music, zero voice.</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" data-copy-target="p2">프롬프트 복사</button>
+          <a class="btn" data-micro-slug="shorts-pip-avatar-composer" href="https://outwork.tllhouse.com/micro/shorts-pip-avatar-composer/">우하단 해설 PiP 합성 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Sample 03 · 0.0초 물리 파쇄 &amp; 고속 셔터</span>
+        <h3>흑요석 유리 구체의 무중력 보로노이 균열 슬로우모션</h3>
+        <p>0.0초 첫 프레임에 이미 파쇄 에너지가 시작된 상태로 진입해 스크롤 이탈을 원천 차단합니다.</p>
+        <pre id="p3">[SHOT] High-speed 1000fps close-up capturing the exact 0.0s impact moment of a dark obsidian glass sphere in zero gravity.
+[SUBJECT] Geometric Voronoi glass shards illuminated from within by molten amber light.
+[ACTION] Shards expand outward symmetrically by three centimeters in ultra-slow motion.
+[STYLE] Studio darkroom macro photography, razor-sharp caustics, high dynamic range contrast.
+[CAMERA] Locked orbital slow drift at 15 degrees per second, 85mm macro prime lens.
+[AUDIO] Low resonant glass fracture crackle, sub-frequency pressure wave, no music, no voice.</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" data-copy-target="p3">프롬프트 복사</button>
+          <a class="btn" data-micro-slug="webgl-sprite-vram-packer" href="https://outwork.tllhouse.com/micro/webgl-sprite-vram-packer/">WebGL 아틀라스 최적화 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Sample 04 · 3D NPR 셀툰 스테이지 림라이트</span>
+        <h3>강렬한 시안·마젠타 역광의 스타일라이즈드 메카닉 아틀리에</h3>
+        <p>실사 AI 특유의 플라스틱 질감을 벗겨내는 비실사(NPR) 셀셰이딩·하드 림라이트 연출 공식입니다.</p>
+        <pre id="p4">[SHOT] Low-angle medium shot inside a stylized cel-shaded dark workshop bathed in volumetric rim lighting.
+[SUBJECT] Precision kinetic desk sculpture spinning twin brass gyroscopic rings above a drafting slate.
+[ACTION] Outer ring completes one smooth 360-degree revolution casting crisp inked shadows.
+[STYLE] High-contrast 3D NPR cel-toon rendering, hand-inked contour lines, electric cyan edge rim light.
+[CAMERA] Steady dolly-in along the drafting table surface, zero lens distortion, 8 seconds.
+[AUDIO] Clean metallic bearing hum, crisp mechanical click at completion, zero music, zero dialogue.</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" data-copy-target="p4">프롬프트 복사</button>
+          <a class="btn" data-micro-slug="rig-25d-offline-html-pass" href="https://outwork.tllhouse.com/micro/rig-25d-offline-html-pass/">2.5D 아바타 리그 패스 &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 6-STAGE PROMPT BUILDER -->
+  <section id="sec-builder" class="builder-box" aria-labelledby="builder-heading">
+    <div class="eyebrow">INTERACTIVE 6-STAGE CAMERA &amp; SCENE COMPOSER</div>
+    <h2 id="builder-heading" style="font-size:22px;margin-bottom:6px;">내 브랜드·제품용 6단 시네마 프롬프트 즉시 조립기</h2>
+    <p style="font-size:13.5px;color:var(--muted);">6개 슬롯을 선택하면 물리 붕괴 없는 단일 동작 프롬프트가 실시간 합성됩니다. 복사 후 바로 영상 생성이나 웹 씬 기획에 투입하세요.</p>
+
+    <div class="builder-controls">
+      <div class="field">
+        <label for="selShot">1. [SHOT] 샷 스케일·진입 방식</label>
+        <select id="selShot">
+          <option value="Continuous one-take macro FPV shot gliding over">원테이크 매크로 FPV 관통</option>
+          <option value="Static overhead tilt-shift miniature shot framing">완전 고정 탑뷰 미니어처 디오라마</option>
+          <option value="High-speed 1000fps tabletop studio close-up of">0.0초 고속 1000fps 테이블탑 클로즈업</option>
+          <option value="Low-angle 35mm architectural wide shot revealing">로우앵글 35mm 아나모픽 공간 쇼케이스</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="selSubject">2. [SUBJECT] 핵심 피사체</label>
+        <select id="selSubject">
+          <option value="a brushed titanium skincare serum bottle surrounded by suspended micro water pearls">티타늄 스킨케어 세럼 보틀 &amp; 미세 수분 구슬</option>
+          <option value="an espresso extraction pouring golden crema into a ribbed crystal glass">크리스탈 잔으로 떨어지는 골든 크레마 에스프레소</option>
+          <option value="a translucent mechanical keyboard keycap illuminated by subtle cyan underglow">시안 언더글로우 반투명 커스텀 키보드 스위치</option>
+          <option value="a kinetic brass desk timepiece with exposed escapement gears">노출된 황동 이스케이프먼트 기어 데스크 워치</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="selAction">3. [ACTION] 단일 물리 동작 (1개 고정)</label>
+        <select id="selAction">
+          <option value="A single droplet detaches and ripples across the surface in crisp slow motion.">단일 물방울 분리 및 슬로우모션 파동 확산</option>
+          <option value="Warm rim light sweeps smoothly from left to right revealing micro surface texture.">좌→우 림라이트 스윕으로 미세 표면 질감 노출</option>
+          <option value="Precision gears advance exactly three teeth with subtle condensation mist rising.">기어 3칸 정밀 전진 및 미세 냉기 미스트 상승</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="selCamera">4. [CAMERA] &amp; [AUDIO] 잠금 규칙</label>
+        <select id="selCamera">
+          <option value="static">고정 카메라 (0% 흔들림) + 순수 자연 ASMR</option>
+          <option value="pushin">매끄러운 직선 푸시인 + 저음역 공간 공명음</option>
+          <option value="orbit">초저속 15도 오비탈 드리프트 + 정밀 기계음</option>
+        </select>
+      </div>
+    </div>
+
+    <pre id="customPromptOut"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <button type="button" class="btn btn-primary" id="btnCopyCustom">조립된 6단 프롬프트 복사</button>
+      <a class="btn" href="https://moeumi.tllhouse.com/agent/try">모음이 URL 한 줄 10초 마케팅 시안 체험 &rarr;</a>
+      <a class="btn" data-micro-hub="1" href="https://outwork.tllhouse.com/micro/">15종 실무 자동화 마이크로 툴 보기 &rarr;</a>
+    </div>
+  </section>
+
+  <!-- 5. LIVE R2 REFERENCE REELS -->
+  <section id="sec-reels" aria-labelledby="reels-heading">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">LIVE R2 12-SECOND REFERENCE REELS</div>
+        <h2 id="reels-heading">실구동 12초 시네마·셰이더 레퍼런스 릴 4종</h2>
+      </div>
+      <p>위 6단 공식과 절차적 셰이더 파이프라인으로 렌더링되어 글로벌 엣지(R2)에서 실시간 스트리밍되는 무워터마크 레퍼런스입니다.</p>
+    </div>
+
+    <div class="reel-grid">
+      <div class="reel-card">
+        <video controls muted playsinline preload="metadata" src="https://media.tllhouse.com/scenes/celtoon-npr-12s.mp4"></video>
+        <div class="reel-info">
+          <strong>Reel 01 · 3D NPR 셀툰 스테이지</strong>
+          <span>하드 림라이트 &amp; 한 문장 모션 메커니즘</span>
+        </div>
+      </div>
+      <div class="reel-card">
+        <video controls muted playsinline preload="metadata" src="https://media.tllhouse.com/scenes/voronoi-physics-12s.mp4"></video>
+        <div class="reel-info">
+          <strong>Reel 02 · 0.0초 보로노이 물리 파쇄</strong>
+          <span>첫 프레임 스크롤 정지용 고속 물리 시뮬레이션</span>
+        </div>
+      </div>
+      <div class="reel-card">
+        <video controls muted playsinline preload="metadata" src="https://media.tllhouse.com/scenes/fluid-sdf-12s.mp4"></video>
+        <div class="reel-info">
+          <strong>Reel 03 · 리퀴드 크롬 유체 SDF</strong>
+          <span>무텍스처 수학적 표면 반사 &amp; 연속 푸시인</span>
+        </div>
+      </div>
+      <div class="reel-card">
+        <video controls muted playsinline preload="metadata" src="https://media.tllhouse.com/scenes/lantern-cinema-12s.mp4"></video>
+        <div class="reel-info">
+          <strong>Reel 04 · 35mm 아날로그 텅스텐 시네마</strong>
+          <span>조명 색온도 대비 &amp; 고정 프레임 미니어처 무드</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cta-bar">
+    <div class="cta-group">
+      <a class="btn btn-primary" id="bottomMicroStoreLink" href="https://outwork.tllhouse.com/micro/">B2C 마이크로 스토어 15종 전체 열기 (₩1,900~₩9,900)</a>
+      <a class="btn" href="https://tllhouse.com/open">공식 빌더 오픈톡방 합류 (전체 씬·스킬 정리본)</a>
+      <a class="btn" href="https://moeumi.tllhouse.com/agent/try">모음이 URL 한 줄 10초 무료 시안</a>
+      <a class="btn" href="https://outwork.tllhouse.com/">70종 무료 웹 계산기 허브</a>
+    </div>
+    <div class="footer-note">TLL HOUSE · Zero-Subscription Instant Micro-Tools &amp; Real-Time WebGL Visual Engineering</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const PRESET_NAMES = [
+    'Preset 01 · Liquid Chrome Fractal SDF',
+    'Preset 02 · 3D NPR Cel-Toon Stage Rim',
+    'Preset 03 · 0.0s Voronoi Physics Fracture',
+    'Preset 04 · 35mm Anamorphic Tungsten Rain'
+  ];
+
+  let currentCurrency = 'krw';
+  let currentPreset = 0;
+  let uSpeedVal = 1.0;
+  let uZoomVal = 2.2;
+  let uGlowVal = 1.0;
+  let uGrainVal = 0.04;
+
+  function applyCurrency(mode) {
+    currentCurrency = mode === 'usd' ? 'usd' : 'krw';
+    document.getElementById('btnKrw').classList.toggle('active', currentCurrency === 'krw');
+    document.getElementById('btnUsd').classList.toggle('active', currentCurrency === 'usd');
+
+    const hubUrl = currentCurrency === 'usd'
+      ? 'https://outwork.tllhouse.com/micro/?lang=en'
+      : 'https://outwork.tllhouse.com/micro/';
+
+    document.getElementById('topMicroStoreLink').href = hubUrl;
+    document.getElementById('topMicroStoreLink').textContent = currentCurrency === 'usd'
+      ? 'Open 15 Micro-Tools Store ($1.99~$7.49)'
+      : '15종 마이크로 스토어 1클릭 열기 (₩1,900~)';
+    document.getElementById('midMicroStoreLink').href = hubUrl;
+    document.getElementById('bottomMicroStoreLink').href = hubUrl;
+    document.getElementById('bannerPriceRange').textContent = currentCurrency === 'usd'
+      ? '$1.99 ~ $7.49 USD'
+      : '₩1,900 ~ ₩9,900 KRW';
+
+    document.querySelectorAll('[data-micro-hub]').forEach((el) => {
+      el.href = hubUrl;
+    });
+
+    document.querySelectorAll('[data-micro-slug]').forEach((el) => {
+      const slug = el.getAttribute('data-micro-slug');
+      el.href = currentCurrency === 'usd'
+        ? 'https://outwork.tllhouse.com/micro/' + slug + '/?lang=en'
+        : 'https://outwork.tllhouse.com/micro/' + slug + '/';
+    });
+
+    document.querySelectorAll('.sku-price-tag, .inline-price').forEach((el) => {
+      el.textContent = currentCurrency === 'usd'
+        ? el.getAttribute('data-usd')
+        : el.getAttribute('data-krw');
+    });
+  }
+
+  document.getElementById('btnKrw').addEventListener('click', () => applyCurrency('krw'));
+  document.getElementById('btnUsd').addEventListener('click', () => applyCurrency('usd'));
+
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-copy-target');
+      const target = document.getElementById(id);
+      if (!target) return;
+      navigator.clipboard.writeText(target.innerText);
+      const orig = btn.textContent;
+      btn.textContent = '복사 완료 ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    });
+  });
+
+  function updatePromptBuilder() {
+    const shot = document.getElementById('selShot').value;
+    const subject = document.getElementById('selSubject').value;
+    const action = document.getElementById('selAction').value;
+    const camKey = document.getElementById('selCamera').value;
+
+    const camMap = {
+      static: {
+        style: 'Ultra-detailed studio realism, shallow depth of field, high-contrast rim illumination, subtle 35mm grain.',
+        camera: 'ABSOLUTELY STATIC CAMERA, locked tripod, zero pan, zero zoom, zero shake, 8 seconds.',
+        audio: 'Crisp natural micro-acoustic foley matching the physical motion, zero background music, zero dialogue.'
+      },
+      pushin: {
+        style: '35mm anamorphic cinema grade, deep obsidian shadows, cool specular highlights, natural optical halation.',
+        camera: 'Smooth linear macro push-in along the optical axis, constant velocity, zero cuts, 8 seconds.',
+        audio: 'Subtle sub-bass room resonance and tactile surface foley, no music, no voiceover.'
+      },
+      orbit: {
+        style: 'High-contrast darkroom product cinematography, crisp caustics, clean edge separation.',
+        camera: 'Controlled 15-degree slow orbital drift on 85mm macro prime lens, zero motion blur jitter.',
+        audio: 'Precision mechanical/tactile acoustic texture, -14 LUFS clean mix, zero music, zero dialogue.'
+      }
+    };
+    const spec = camMap[camKey] || camMap.static;
+    const text = [
+      '[SHOT] ' + shot + ' ' + subject + '.',
+      '[SUBJECT] ' + subject.charAt(0).toUpperCase() + subject.slice(1) + ' with crisp physical material response.',
+      '[ACTION] ' + action,
+      '[STYLE] ' + spec.style,
+      '[CAMERA] ' + spec.camera,
+      '[AUDIO] ' + spec.audio
+    ].join('\n');
+    document.getElementById('customPromptOut').textContent = text;
+  }
+
+  ['selShot', 'selSubject', 'selAction', 'selCamera'].forEach((id) => {
+    document.getElementById(id).addEventListener('change', updatePromptBuilder);
+  });
+  updatePromptBuilder();
+
+  document.getElementById('btnCopyCustom').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    navigator.clipboard.writeText(document.getElementById('customPromptOut').textContent);
+    const orig = btn.textContent;
+    btn.textContent = '조립 프롬프트 복사 완료 ✓';
+    setTimeout(() => { btn.textContent = orig; }, 1400);
+  });
+
+  document.querySelectorAll('#presetTabs .preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentPreset = Number(btn.getAttribute('data-preset')) || 0;
+      document.querySelectorAll('#presetTabs .preset-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('presetBadge').textContent = PRESET_NAMES[currentPreset];
+    });
+  });
+
+  const bindRange = (id, lblId, suffix, setter) => {
+    const el = document.getElementById(id);
+    const lbl = document.getElementById(lblId);
+    el.addEventListener('input', () => {
+      const v = Number(el.value);
+      setter(v);
+      lbl.textContent = v.toFixed(2) + suffix;
+    });
+  };
+  bindRange('rngSpeed', 'valSpeed', 'x', (v) => { uSpeedVal = v; });
+  bindRange('rngZoom', 'valZoom', '', (v) => { uZoomVal = v; });
+  bindRange('rngGlow', 'valGlow', '', (v) => { uGlowVal = v; });
+  bindRange('rngGrain', 'valGrain', '', (v) => { uGrainVal = v; });
+
+  const vsSrc = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  const fsSrc = `precision highp float;
+  uniform vec2 r;
+  uniform float t;
+  uniform float uMode;
+  uniform float uZoom;
+  uniform float uGlow;
+  uniform float uGrain;
+
+  float hash21(vec2 p){
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  vec2 voronoi(vec2 x, float tm){
+    vec2 n = floor(x);
+    vec2 f = fract(x);
+    float md = 8.0;
+    float md2 = 8.0;
+    for(int j=-1;j<=1;j++){
+      for(int i=-1;i<=1;i++){
+        vec2 g = vec2(float(i), float(j));
+        vec2 o = vec2(hash21(n + g), hash21(n + g + 17.1));
+        o = 0.5 + 0.42 * sin(tm + 6.2831 * o);
+        vec2 diff = g + o - f;
+        float d = dot(diff, diff);
+        if(d < md){ md2 = md; md = d; }
+        else if(d < md2){ md2 = d; }
+      }
+    }
+    return vec2(sqrt(md), sqrt(md2) - sqrt(md));
+  }
+
+  void main(){
+    vec2 uv = (gl_FragCoord.xy - 0.5 * r) / min(r.x, r.y);
+    vec3 col = vec3(0.03, 0.04, 0.07);
+
+    if (uMode < 0.5) {
+      float d = 0.0;
+      vec2 z = uv * uZoom;
+      for(int i=0;i<5;i++){
+        z = abs(z) / max(dot(z, z), 0.001) - vec2(0.72 + 0.12 * sin(t * 0.5), 0.68 + 0.12 * cos(t * 0.4));
+        d += exp(-3.2 * abs(length(z) - 0.85));
+      }
+      col = mix(vec3(0.025, 0.035, 0.06), vec3(0.24, 0.70, 0.96), clamp(d * 0.26 * uGlow, 0.0, 1.0));
+      col += vec3(0.86, 0.93, 1.0) * pow(clamp(d * 0.19 * uGlow, 0.0, 1.0), 3.0);
+    } else if (uMode < 1.5) {
+      vec2 p = uv * (uZoom * 0.9);
+      float rad = length(p);
+      float bands = floor(3.5 + 3.0 * sin(rad * 5.0 - t * 1.4 + atan(p.y, p.x) * 2.0)) / 4.0;
+      float rim = smoothstep(0.46, 0.49, abs( sin(rad * 4.2 - t) ));
+      col = mix(vec3(0.05, 0.05, 0.11), vec3(0.18, 0.58, 0.95), clamp(bands, 0.0, 1.0));
+      col += vec3(0.35, 0.92, 1.0) * rim * 0.85 * uGlow;
+      col *= smoothstep(1.35, 0.2, rad);
+    } else if (uMode < 2.5) {
+      vec2 v = voronoi(uv * (uZoom * 1.65), t * 0.85);
+      float crack = exp(-16.0 * v.y);
+      col = mix(vec3(0.04, 0.05, 0.08), vec3(0.11, 0.15, 0.24), 1.0 - v.x);
+      col += vec3(0.98, 0.64, 0.18) * crack * 1.25 * uGlow;
+      col += vec3(0.35, 0.82, 1.0) * pow(crack, 3.0) * uGlow;
+    } else {
+      vec2 p = uv * uZoom;
+      float bokeh = 0.0;
+      float cool = 0.0;
+      for(int i=1;i<=8;i++){
+        float fi = float(i);
+        vec2 c = vec2(sin(fi * 2.3 + t * 0.22) * 0.9, mod(fi * 0.37 - t * (0.18 + fi * 0.02), 1.8) - 0.9);
+        float dist = length(p - c);
+        if (mod(fi, 2.0) < 0.5) bokeh += smoothstep(0.24, 0.03, dist);
+        else cool += smoothstep(0.22, 0.02, dist);
+      }
+      col = vec3(0.02, 0.03, 0.055);
+      col += vec3(1.0, 0.62, 0.22) * bokeh * 0.45 * uGlow;
+      col += vec3(0.22, 0.72, 1.0) * cool * 0.42 * uGlow;
+    }
+
+    float g = (hash21(gl_FragCoord.xy + fract(t) * 100.0) - 0.5) * uGrain;
+    col = clamp(col + g, 0.0, 1.0);
+    gl_FragColor = vec4(col, 1.0);
+  }`;
+
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl');
+  if (gl) {
+    const compile = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uR = gl.getUniformLocation(prog, 'r');
+    const uT = gl.getUniformLocation(prog, 't');
+    const uMode = gl.getUniformLocation(prog, 'uMode');
+    const uZoom = gl.getUniformLocation(prog, 'uZoom');
+    const uGlow = gl.getUniformLocation(prog, 'uGlow');
+    const uGrain = gl.getUniformLocation(prog, 'uGrain');
+
+    let accTime = 0;
+    let lastMs = 0;
+    let frames = 0;
+    let fpsTimer = 0;
+
+    const draw = (ms) => {
+      const dt = lastMs ? Math.min(0.1, (ms - lastMs) * 0.001) : 0.016;
+      lastMs = ms;
+      accTime += dt * uSpeedVal;
+      frames++;
+      fpsTimer += dt;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(canvas.clientWidth * dpr);
+      const h = Math.floor(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        document.getElementById('resBadge').textContent = w + '×' + h + ' GPU';
+      }
+      if (fpsTimer >= 0.6) {
+        const fps = Math.min(120, Math.round(frames / fpsTimer));
+        document.getElementById('fpsBadge').textContent = fps + ' FPS · Zero Texture Assets';
+        frames = 0;
+        fpsTimer = 0;
+      }
+
+      gl.uniform2f(uR, w, h);
+      gl.uniform1f(uT, accTime);
+      gl.uniform1f(uMode, currentPreset);
+      gl.uniform1f(uZoom, uZoomVal);
+      gl.uniform1f(uGlow, uGlowVal);
+      gl.uniform1f(uGrain, uGrainVal);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  document.getElementById('btnExportShader').addEventListener('click', () => {
+    const standalone = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'
+      + PRESET_NAMES[currentPreset]
+      + '</title><style>html,body,canvas{margin:0;width:100%;height:100%;display:block;background:#05070c;}</style></head><body><canvas id="c"></canvas><script>'
+      + 'const c=document.getElementById("c"),g=c.getContext("webgl");'
+      + 'const vs=' + JSON.stringify(vsSrc) + ',fs=' + JSON.stringify(fsSrc) + ';'
+      + 'const cp=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o;};'
+      + 'const pr=g.createProgram();g.attachShader(pr,cp(g.VERTEX_SHADER,vs));g.attachShader(pr,cp(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);g.useProgram(pr);'
+      + 'const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);'
+      + 'const l=g.getAttribLocation(pr,"p");g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);'
+      + 'const uR=g.getUniformLocation(pr,"r"),uT=g.getUniformLocation(pr,"t"),uM=g.getUniformLocation(pr,"uMode"),uZ=g.getUniformLocation(pr,"uZoom"),uG=g.getUniformLocation(pr,"uGlow"),uN=g.getUniformLocation(pr,"uGrain");'
+      + 'function loop(ms){const w=c.clientWidth*devicePixelRatio,h=c.clientHeight*devicePixelRatio;if(c.width!==w||c.height!==h){c.width=w;c.height=h;g.viewport(0,0,w,h);}g.uniform2f(uR,w,h);g.uniform1f(uT,ms*0.001*' + uSpeedVal.toFixed(2) + ');g.uniform1f(uM,' + currentPreset + ');g.uniform1f(uZ,' + uZoomVal.toFixed(2) + ');g.uniform1f(uG,' + uGlowVal.toFixed(2) + ');g.uniform1f(uN,' + uGrainVal.toFixed(2) + ');g.drawArrays(g.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);}requestAnimationFrame(loop);'
+      + '<\/script></body></html>';
+    const blob = new Blob([standalone], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tll-webgl-shader-preset-' + (currentPreset + 1) + '.html';
+    a.click();
+  });
+})();
+</script>
+</body>
+</html>

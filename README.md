@@ -1,5 +1,7 @@
 # TLL HOUSE Outwork FinOps & SaaS Calculators — MCP Server & Open Directory
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-aljjang95-tll-free-ai-tools-c1d96dc6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-aljjang95-tll-free-ai-tools-c1d96dc6)
+
 [![Protocol](https://img.shields.io/badge/MCP-2025--03--26-0a7ea4)](https://outwork.tllhouse.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Live Endpoint](https://img.shields.io/badge/Streamable_HTTP-outwork.tllhouse.com%2Fmcp-2ea44f)](https://outwork.tllhouse.com)
